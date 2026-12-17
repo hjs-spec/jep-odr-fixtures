@@ -34,4 +34,4 @@ Yuqiang Wang / Judgment Event Protocol
 
 ---
 
-[Fixture index](../README.md) · [Fixture 02 · A sealed receipt after a timeout →](../fixture-02/)
+[Fixture index](../README.md) · [Fixture 02 · A sealed receipt after a timeout →](../fixture-02/README.md)

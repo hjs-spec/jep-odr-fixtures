@@ -88,4 +88,4 @@ V2, V3 and V4 each start from V1 and are alternative scenarios. V4 records a lat
 
 ---
 
-[← Fixture 01 · The orders-api rollout](../fixture-01/) · [Fixture index](../README.md)
+[← Fixture 01 · The orders-api rollout](../fixture-01/README.md) · [Fixture index](../README.md)

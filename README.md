@@ -8,8 +8,8 @@ These two synthetic cases compare records from the [Judgment Event Protocol (JEP
 
 | Published note | Key finding | PDF |
 | --- | --- | --- |
-| [**01 · The orders-api rollout**](fixture-01/) | The receipt records the hold. The runtime record shows that one of three replicas changed. The original delegation remained in force. | [Closeout · 1 page](fixture-01/Fixture-01-Closeout.pdf) |
-| [**02 · A sealed receipt after a timeout**](fixture-02/) | A signed dispatch record establishes that the request was sent, not that it posted. The grant was spent. Only a separately authorized read could proceed. | [Counterexample · 2 pages](fixture-02/Fixture-02-Shared-Counterexample.pdf) |
+| [**01 · The orders-api rollout**](fixture-01/README.md) | The receipt records the hold. The runtime record shows that one of three replicas changed. The original delegation remained in force. | [Closeout · 1 page](fixture-01/Fixture-01-Closeout.pdf) |
+| [**02 · A sealed receipt after a timeout**](fixture-02/README.md) | A signed dispatch record establishes that the request was sent, not that it posted. The grant was spent. Only a separately authorized read could proceed. | [Counterexample · 2 pages](fixture-02/Fixture-02-Shared-Counterexample.pdf) |
 
 [Permanent links and citation guidance](CITATION.md) · [Published revision, 17 December 2026](https://github.com/hjs-spec/jep-odr-fixtures/tree/d1ce5a006a6e7fe2ee35e6edd5fc9a30f4ce6f03)
 
