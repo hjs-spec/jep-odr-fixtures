@@ -1,21 +1,38 @@
 # JEP and ODR fixtures
 
-What can a reader conclude from a signed record when an operation pauses or a response goes missing? These two notes compare the Judgment Event Protocol (JEP) and Open Decision Receipt (ODR) using synthetic cases.
+A rollout pauses after one replica changes. A transfer request times out after dispatch. In each case, **what changed, what remains unknown, and what may the agent do next?**
 
-| Note | What the record establishes | PDF |
+These two synthetic cases compare records from the [Judgment Event Protocol (JEP)](https://github.com/hjs-spec/jep-core) and [Open Decision Receipt (ODR)](https://github.com/lumirosh/open-decision-receipt). Each note traces a conclusion back to the record that supports it.
+
+## Fixture index
+
+| Published note | Key finding | PDF |
 | --- | --- | --- |
-| [Fixture 01 · The orders-api rollout](fixture-01/) | The rollout paused after one of three replicas changed. The runtime record supplies the count. The original delegation remained in force. | [Closeout](fixture-01/Fixture-01-Closeout.pdf) |
-| [Fixture 02 · A sealed receipt after a timeout](fixture-02/) | A signed dispatch record establishes that the request was sent, not that it posted. A later read-only observation can establish the result. | [Counterexample](fixture-02/Fixture-02-Shared-Counterexample.pdf) |
+| [**01 · The orders-api rollout**](fixture-01/) | The receipt records the hold. The runtime record shows that one of three replicas changed. The original delegation remained in force. | [Closeout · 1 page](fixture-01/Fixture-01-Closeout.pdf) |
+| [**02 · A sealed receipt after a timeout**](fixture-02/) | A signed dispatch record establishes that the request was sent, not that it posted. The grant was spent. Only a separately authorized read could proceed. | [Counterexample · 2 pages](fixture-02/Fixture-02-Shared-Counterexample.pdf) |
 
-## The shared counterexample
+[Permanent links and citation guidance](CITATION.md) · [Published revision, 17 December 2026](https://github.com/hjs-spec/jep-odr-fixtures/tree/d1ce5a006a6e7fe2ee35e6edd5fc9a30f4ce6f03)
 
-The [Fixture 02 seal rule](fixture-02/#the-fixture-02-seal-rule) rejects a receipt marked `sealed` while the outcome is `indeterminate` and reconciliation is required. The ODR validator at [`bf42147`](https://github.com/lumirosh/open-decision-receipt/blob/bf42147ff878469302eab4ae29b32023e16c6978/schemas/decision-receipt.schema.json) accepted the synthetic receipt. The rule applies to this fixture only.
+## Read by question
 
-Counterexample by **Jayal Yadav and Yuqiang Wang**. The implementation and tests are JEP work. These notes make no claim of interoperability between the protocols.
+### Fixture 01 · Partial rollout
 
-## Scope and references
+- [What changed before the hold, and which action was blocked?](fixture-01/README.md#the-hold)
+- [Who replayed the ODR checks and who verified the JEP signatures?](fixture-01/README.md#the-november-replay)
+- [Which two JEP checks remain open after closeout?](fixture-01/README.md#two-open-checks)
 
-- [Fixture 01 follow-up checks](fixture-01/#two-open-checks) cover planned termination and the local replica field. The comparison uses the ODR schema at [`de3624f`](https://github.com/lumirosh/open-decision-receipt/blob/de3624fbed7523414c28ad1bb49cd0a360df56ba/schemas/decision-receipt.schema.json).
-- [Fixture 02 scenarios](fixture-02/#four-scenarios) distinguish the timeout, an unauthorized retry, unsupported assertions and later reconciliation.
+### Fixture 02 · Unknown transfer outcome
 
-Notes dated 17 December 2026.
+- [Why did a receipt pass validation but fail the fixture’s seal rule?](fixture-02/README.md#the-fixture-02-seal-rule)
+- [What does the JEP signature cover?](fixture-02/README.md#the-signed-assessment)
+- [Which facts and policy choices govern a proposed retry?](fixture-02/README.md#the-initial-record)
+- [Which conclusions follow at timeout?](fixture-02/README.md#required-conclusions-at-the-timeout) · [Which inferences lack evidence?](fixture-02/README.md#unsupported-inferences)
+- [How can a later observation confirm the transfer while preserving the original record?](fixture-02/README.md#four-scenarios)
+
+## Scope and credit
+
+For Fixture 01, the ODR schema at [`de3624f`](https://github.com/lumirosh/open-decision-receipt/blob/de3624fbed7523414c28ad1bb49cd0a360df56ba/schemas/decision-receipt.schema.json) cannot express the partial rollout or the undetermined need for compensation. The runtime record supplies both facts.
+
+For Fixture 02, the ODR validator at [`bf42147`](https://github.com/lumirosh/open-decision-receipt/blob/bf42147ff878469302eab4ae29b32023e16c6978/schemas/decision-receipt.schema.json) accepted a synthetic receipt marked `sealed` with an `indeterminate` outcome and reconciliation pending. The fixture rejects that combination under a seal rule specific to this case.
+
+**Counterexample by Jayal Yadav and Yuqiang Wang.** The implementation and tests are JEP work. These notes make no claim of interoperability between the protocols.

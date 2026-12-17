@@ -1,6 +1,8 @@
 # The orders-api rollout
 
-Fixture 01 · Closeout note · 17 December 2026 · [PDF](Fixture-01-Closeout.pdf)
+Fixture 01 · Closeout note · 17 December 2026 · [PDF](Fixture-01-Closeout.pdf) · [Cite this note](../CITATION.md#fixture-01)
+
+[The hold](#the-hold) · [November replay](#the-november-replay) · [Open checks](#two-open-checks)
 
 Fixture 01 compares how the same staging rollout is recorded against the frozen baseline of 3 September 2026. Jayal Yadav's review identified a risk of counting one verification finding twice.
 
@@ -29,3 +31,7 @@ Six of nine supplemental negative test families produced the expected rejections
 ---
 
 Yuqiang Wang / Judgment Event Protocol
+
+---
+
+[Fixture index](../README.md) · [Fixture 02 · A sealed receipt after a timeout →](../fixture-02/)
